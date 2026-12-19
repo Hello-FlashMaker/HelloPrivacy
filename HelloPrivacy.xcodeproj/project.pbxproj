@@ -1,0 +1,499 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10100001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100001; };
+		A10100002 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100002; };
+		A10100003 /* VaultItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100003; };
+		A10100004 /* VaultMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100004; };
+		A10100005 /* PasswordStrength.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100005; };
+		A10100006 /* PasswordManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100006; };
+		A10100007 /* EncryptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100007; };
+		A10100008 /* VaultManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100008; };
+		A10100009 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100009; };
+		A10100015 /* ProgressWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100015; };
+		A10100016 /* PasswordSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100016; };
+		A10100017 /* PasswordVerifyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100017; };
+		A10100018 /* PasswordResetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100018; };
+		A10100020 /* SecureDelete.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100020; };
+		A10100099 /* ChangePasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100099; };
+		A10100022 /* VaultArchiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100022; };
+		A10100024 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100024; };
+		A10100100 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100100; };
+		A10100030 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20100030; };
+		A10100031 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = A20100031; };
+		A10100032 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A20100040; };
+		A10100033 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A20100042; };
+		A10100200 /* HelloPrivacy.help in Resources */ = {isa = PBXBuildFile; fileRef = A20100200; };
+		A10100102 /* FreePlusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100102; };
+		A10100103 /* FreePlusWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100103; };
+		A10100105 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100105; };
+		A10100106 /* VaultKeyEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20100106; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20100001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A20100002 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		A20100003 /* VaultItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultItem.swift; sourceTree = "<group>"; };
+		A20100004 /* VaultMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultMetadata.swift; sourceTree = "<group>"; };
+		A20100005 /* PasswordStrength.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordStrength.swift; sourceTree = "<group>"; };
+		A20100006 /* PasswordManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordManager.swift; sourceTree = "<group>"; };
+		A20100007 /* EncryptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EncryptionManager.swift; sourceTree = "<group>"; };
+		A20100008 /* VaultManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultManager.swift; sourceTree = "<group>"; };
+		A20100009 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionManager.swift; sourceTree = "<group>"; };
+		A20100015 /* ProgressWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressWindowController.swift; sourceTree = "<group>"; };
+		A20100016 /* PasswordSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordSetupView.swift; sourceTree = "<group>"; };
+		A20100017 /* PasswordVerifyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordVerifyView.swift; sourceTree = "<group>"; };
+		A20100018 /* PasswordResetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordResetView.swift; sourceTree = "<group>"; };
+		A20100020 /* SecureDelete.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureDelete.swift; sourceTree = "<group>"; };
+		A20100099 /* ChangePasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordView.swift; sourceTree = "<group>"; };
+		A20100022 /* VaultArchiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultArchiver.swift; sourceTree = "<group>"; };
+		A20100024 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		A20100100 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A20100025 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20100026 /* HelloPrivacy.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HelloPrivacy.entitlements; sourceTree = "<group>"; };
+		A20100030 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20100031 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		A20100200 /* HelloPrivacy.help */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = HelloPrivacy.help; sourceTree = "<group>"; };
+		A20100041 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A20100043 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		A20100050 /* HelloPrivacy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HelloPrivacy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20100102 /* FreePlusManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreePlusManager.swift; sourceTree = "<group>"; };
+		A20100103 /* FreePlusWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreePlusWindowController.swift; sourceTree = "<group>"; };
+		A20100105 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A20100106 /* VaultKeyEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultKeyEnvelope.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30100001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000001 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				A40100001 /* HelloPrivacy */,
+				A40000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20100050 /* HelloPrivacy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A40100001 /* HelloPrivacy */ = {
+			isa = PBXGroup;
+			children = (
+				A20100025 /* Info.plist */,
+				A20100026 /* HelloPrivacy.entitlements */,
+				A40100002 /* App */,
+				A40100003 /* Models */,
+				A40100004 /* Managers */,
+				A40100005 /* Controllers */,
+				A40100006 /* Views */,
+				A40100007 /* Utilities */,
+				A40100008 /* Resources */,
+			);
+			path = HelloPrivacy;
+			sourceTree = "<group>";
+		};
+		A40100002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A20100001 /* AppDelegate.swift */,
+				A20100002 /* AppConstants.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A40100003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A20100003 /* VaultItem.swift */,
+				A20100004 /* VaultMetadata.swift */,
+				A20100005 /* PasswordStrength.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A40100004 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				A20100006 /* PasswordManager.swift */,
+				A20100007 /* EncryptionManager.swift */,
+				A20100008 /* VaultManager.swift */,
+				A20100009 /* SessionManager.swift */,
+				A20100022 /* VaultArchiver.swift */,
+				A20100102 /* FreePlusManager.swift */,
+				A20100106 /* VaultKeyEnvelope.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		A40100005 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				A20100015 /* ProgressWindowController.swift */,
+				A20100103 /* FreePlusWindowController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		A40100006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A20100016 /* PasswordSetupView.swift */,
+				A20100017 /* PasswordVerifyView.swift */,
+				A20100018 /* PasswordResetView.swift */,
+				A20100099 /* ChangePasswordView.swift */,
+				A20100024 /* AboutView.swift */,
+				A20100100 /* OnboardingView.swift */,
+				A20100105 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A40100007 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				A20100020 /* SecureDelete.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		A40100008 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A20100030 /* Assets.xcassets */,
+				A20100031 /* AppIcon.icns */,
+				A20100200 /* HelloPrivacy.help */,
+				A20100040 /* InfoPlist.strings */,
+				A20100042 /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50100001 /* HelloPrivacy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70100003 /* Build configuration list for PBXNativeTarget "HelloPrivacy" */;
+			buildPhases = (
+				A60100001 /* Sources */,
+				A30100001 /* Frameworks */,
+				A60100002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HelloPrivacy;
+			productName = HelloPrivacy;
+			productReference = A20100050 /* HelloPrivacy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A80100001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A50100001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A70100001 /* Build configuration list for PBXProject "HelloPrivacy" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = A40000001 /* Root */;
+			productRefGroup = A40000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50100001 /* HelloPrivacy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A60100002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10100030 /* Assets.xcassets in Resources */,
+				A10100031 /* AppIcon.icns in Resources */,
+				A10100200 /* HelloPrivacy.help in Resources */,
+				A10100032 /* InfoPlist.strings in Resources */,
+				A10100033 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60100001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10100001 /* AppDelegate.swift in Sources */,
+				A10100002 /* AppConstants.swift in Sources */,
+				A10100003 /* VaultItem.swift in Sources */,
+				A10100004 /* VaultMetadata.swift in Sources */,
+				A10100005 /* PasswordStrength.swift in Sources */,
+				A10100006 /* PasswordManager.swift in Sources */,
+				A10100007 /* EncryptionManager.swift in Sources */,
+				A10100008 /* VaultManager.swift in Sources */,
+				A10100009 /* SessionManager.swift in Sources */,
+				A10100015 /* ProgressWindowController.swift in Sources */,
+				A10100016 /* PasswordSetupView.swift in Sources */,
+				A10100017 /* PasswordVerifyView.swift in Sources */,
+				A10100018 /* PasswordResetView.swift in Sources */,
+				A10100020 /* SecureDelete.swift in Sources */,
+				A10100099 /* ChangePasswordView.swift in Sources */,
+				A10100022 /* VaultArchiver.swift in Sources */,
+				A10100024 /* AboutView.swift in Sources */,
+				A10100100 /* OnboardingView.swift in Sources */,
+				A10100102 /* FreePlusManager.swift in Sources */,
+				A10100106 /* VaultKeyEnvelope.swift in Sources */,
+				A10100103 /* FreePlusWindowController.swift in Sources */,
+				A10100105 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		A20100040 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A20100041 /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A20100042 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A20100043 /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		A90100001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A90100002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A90200001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HelloPrivacy/HelloPrivacy.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HelloPrivacy/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Hello Privacy";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright \U00a9 2026 Hello Privacy. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 5.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helloprivacy.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A90200002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HelloPrivacy/HelloPrivacy.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HelloPrivacy/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Hello Privacy";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright \U00a9 2026 Hello Privacy. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 5.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helloprivacy.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A70100001 /* Build configuration list for PBXProject "HelloPrivacy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90100001 /* Debug */,
+				A90100002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A70100003 /* Build configuration list for PBXNativeTarget "HelloPrivacy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90200001 /* Debug */,
+				A90200002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = A80100001 /* Project object */;
+}

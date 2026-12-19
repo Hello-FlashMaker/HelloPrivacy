@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="AppleTitle" content="Hello Privacy 帮助">
+    <meta name="description" content="Hello Privacy 帮助文档 — 加密文件空间">
+    <meta name="robots" content="anchors">
+    <title>快速入门 — Hello Privacy 帮助</title>
+    <link rel="stylesheet" href="../shrd/style.css">
+</head>
+<body>
+
+    <h1>快速入门</h1>
+    <h2>首次设置</h2>
+    <ol>
+        <li>启动应用，阅读引导后在最后一页设置密码（至少 8 位且强度达到“中”）。</li>
+        <li>应用生成随机 256 位保险库主密钥（VMK）与 vaultID，用口令经 PBKDF2-HMAC-SHA256（1,200,000 次，随机 32 字节盐）派生的 KEK 将 VMK 包装进 <code>vault.key</code>。Keychain 不保存任何口令派生校验值。</li>
+        <li>创建初始 HPM3 元数据（含空密文清单）后进入文件空间。</li>
+    </ol>
+    <h2>日常使用</h2>
+    <ol>
+        <li>输入密码解锁；应用解封 <code>vault.key</code> 得到 VMK，验证元数据代次后把全部条约解密到 <code>保险库.staging</code>，完整成功后原子改名 <code>保险库/</code> 并在访达中打开（可在设置中关闭自动打开）。</li>
+        <li>直接使用任意 macOS 应用编辑文件、增删内容或创建符号链接。</li>
+        <li>点击“重新加密并锁定”、按 ⌘L，或等待自动锁定 / 休眠 / 锁屏：应用扫描目录变化，以每文件随机盐 + 子密钥流式加密回 <code>vault/</code>，加密新元数据与密文清单并原子交换，随后随机覆写清理明文目录。</li>
+    </ol>
+    <div class="card"><h3>异常情况</h3><ul>
+        <li><strong>退出时重加密失败：</strong>明文目录不会删除，应用提示原因；下次启动检测残留明文后可重新加密。</li>
+        <li><strong>崩溃 / 断电：</strong>重新解锁时检测到 <code>保险库/</code> 残留明文，询问“重新加密”或“丢弃残留并继续”。写入阶段使用 <code>保险库.staging</code>，失败不会留下半成品工作区。</li>
+        <li><strong>密文被篡改 / 替换 / 删除：</strong>解锁或解密时因 GCM 认证/清单摘要失败而拒绝，半成品明文被清理，不会显示错误内容。</li>
+        <li><strong>凭据或数据异常：</strong>应用不会自动清空数据；默认退出保留现场，清空必须二次确认。</li>
+    </ul></div>
+    <div class="footer">Hello Privacy v5.1（v3 信封密钥架构） &middot; Copyright &copy; 2026</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* Hello Privacy 中文本地化字符串 */
+
+/* 通用 */
+"app.name" = "Hello Privacy";
+"button.cancel" = "取消";
+"button.confirm" = "确认";
+"button.ok" = "好";
+
+/* 密码设置 */
+"password.setup.title" = "设置文件空间密码";
+"password.setup.subtitle" = "请设置一个高强度密码来保护您的私密文件";
+"password.setup.password" = "密码";
+"password.setup.confirm" = "确认密码";
+"password.setup.create" = "创建文件空间";
+"password.setup.mismatch" = "两次输入的密码不一致";
+"password.setup.weak.warning" = "密码强度不足，请设置至少8位密码";
+"password.setup.requirements" = "密码要求：";
+"password.setup.req.length" = "至少8个字符";
+"password.setup.req.recommend" = "建议包含大小写字母、数字和特殊字符";
+
+/* 密码强度 */
+"password.strength.weak" = "弱";
+"password.strength.medium" = "中";
+"password.strength.strong" = "强";
+
+/* 密码验证 */
+"password.verify.title" = "解锁文件空间";
+"password.verify.subtitle" = "请输入密码解锁您的加密文件空间";
+"password.verify.password" = "密码";
+"password.verify.unlock" = "解锁";
+"password.verify.reset" = "重置密码";
+"password.verify.error" = "密码错误";
+"password.verify.remaining" = "还剩 %d 次尝试机会";
+"password.verify.locked" = "已锁定，请等待 %d 秒";
+
+/* 密码重置 */
+"password.reset.title" = "重置密码";
+"password.reset.warning" = "重置密码将清空文件空间中的所有文件！此操作不可撤销！";
+"password.reset.confirm.text" = "请输入「重置」以确认操作";
+"password.reset.confirm.placeholder" = "输入「重置」";
+"password.reset.button" = "确认重置";
+
+/* 控制面板 */
+"panel.status.unlocked" = "文件空间已解锁";
+"panel.status.empty" = "文件空间为空";
+"panel.button.open.finder" = "在访达中打开";
+"panel.button.lock" = "重新加密并锁定";
+
+/* 菜单 */
+"menu.file" = "文件";
+"menu.file.export.vault" = "导出文件空间...";
+"menu.file.open.archive" = "打开归档...";
+"menu.app.about" = "关于 Hello Privacy";
+"menu.app.lock" = "锁定文件空间";
+"menu.app.settings" = "设置...";
+"menu.app.quit" = "退出 Hello Privacy";
+"menu.help" = "帮助";
+"menu.help.helpprivacy" = "Hello Privacy 帮助";
+
+/* 进度 */
+"progress.decrypting" = "正在解密文件空间...";
+"progress.encrypting" = "正在重新加密并锁定...";
+"progress.exporting" = "正在导出文件空间...";
+
+/* 错误 */
+"error.title" = "错误";
+"error.encryption.failed" = "加密失败：%@";
+"error.decryption.failed" = "解密失败：%@";
+"error.export.failed" = "导出失败：%@";
+"error.disk.space" = "磁盘空间不足";
+"error.permission" = "权限不足，无法访问文件";
+"error.vault.corrupted" = "文件空间数据已损坏";
+
+/* 归档 */
+"archive.password.title" = "输入文件空间密码";
+"archive.password.placeholder" = "文件空间密码";
+"archive.error.wrong.password" = "密码错误，无法解密该归档。";
+"archive.error.open.failed" = "打开归档失败";

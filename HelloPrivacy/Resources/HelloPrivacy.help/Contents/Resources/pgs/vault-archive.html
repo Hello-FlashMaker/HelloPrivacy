@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="AppleTitle" content="Hello Privacy 帮助">
+    <meta name="description" content="Hello Privacy 帮助文档 — 加密文件空间">
+    <meta name="robots" content="anchors">
+    <title>文件空间归档 — Hello Privacy 帮助</title>
+    <link rel="stylesheet" href="../shrd/style.css">
+</head>
+<body>
+
+    <h1>文件空间归档（.hpvault）</h1>
+    <h2>格式（v3）</h2>
+    <pre>Magic "HPVAULT\0" 8B | Version UInt32 = 3 | KeyBlobLen UInt32 | vault.key 信封
+MetaLen UInt64 | HPM3 加密元数据 | FileCount UInt32
+[FilenameLen UInt32 | Filename UTF-8 | DataLen UInt64 | HPF3 密文] × FileCount</pre>
+    <ul>
+        <li>打开归档用口令解封归档内 <code>vault.key</code> 信封得到 VMK，再解密 HPM3 元数据并校验清单。</li>
+        <li>归档提取与合并均流式转码，不落明文临时文件；每个密文按清单 SHA-256 与 GCM AAD 验证。</li>
+        <li>旧版 v1/v2 归档（旧 KDF/HPM2/HPF2）保持只读兼容；跨格式合并在 v3 中明确拒绝，请先解出后导入。</li>
+    </ul>
+    <h2>不可信输入加固</h2>
+    <ul>
+        <li><code>keyBlobLen</code> ≤ 4096B；<code>saltLen</code> 16–64B（旧版）；<code>metaLen</code> ≤ 64MB 且不超过实际剩余长度；<code>fileCount</code> 受剩余长度约束。</li>
+        <li>元数据文件名、目录名与加密文件 ID 经白名单校验（拒绝 <code>.</code>、<code>..</code>、<code>/</code>、反斜杠、NUL、超长与同级重名）。</li>
+        <li>提取时逐组件校验并做规范化前缀检查，普通文件写完后再重建符号链接，防止路径穿越与链接写出。</li>
+    </ul>
+    <h2>打开归档</h2>
+    <p>解出到 <code>~/.HelloPrivacy/归档_&lt;文件名&gt;/</code>（0700、排除备份、普通文件只读 0444）；锁定、退出或下次启动时自动安全清理。</p>
+    <div class="footer">Hello Privacy v5.1（v3 信封密钥架构） &middot; Copyright &copy; 2026</div>
+</body>
+</html>

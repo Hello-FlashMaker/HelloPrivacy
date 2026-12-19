@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="AppleTitle" content="Hello Privacy 帮助">
+    <meta name="description" content="Hello Privacy 帮助文档 — 加密文件空间">
+    <meta name="robots" content="anchors">
+    <title>文件空间 — Hello Privacy 帮助</title>
+    <link rel="stylesheet" href="../shrd/style.css">
+</head>
+<body>
+
+    <h1>文件空间与磁盘结构</h1>
+    <pre>~/.HelloPrivacy/                （隐藏目录，权限 0700，排除备份）
+├── vault.key         v3 信封：口令包装的随机 VMK + vaultID + KDF 参数（0600）
+├── vault/            UUID.enc 密文（HPF3：文件盐/块数/上下文 AAD/流式分块）
+├── metadata.enc      元数据 v3（HPM3 + 代次 + 密文 SHA-256 清单）
+├── 保险库/            解锁期间的全量明文工作目录（0700，排除备份）
+├── 保险库.staging/    解锁解密暂存；完整成功后才原子改名为 保险库/
+├── 归档_&lt;名&gt;/        打开 .hpvault 时解出的只读明文（锁定/退出/启动时清理）
+├── quarantine/       未登记密文隔离区（移入保留，绝不静默删除）
+├── change.txn        事务标记（rekey-prepared 等）
+└── vault_new/old、metadata_new/old、vault.key.new/old  改密/迁移交换中间态
+├── salt.dat          仅旧版 v1/v2 保险库使用（v3 不使用）</pre>
+    <h2>权限与备份</h2>
+    <ul>
+        <li>根目录、<code>vault/</code>、<code>保险库/</code>、<code>保险库.staging/</code>、归档解出目录均为 0700；<code>vault.key</code>、salt、元数据与密文文件为 0600。</li>
+        <li>临时明文目录与归档解出目录设置 <code>isExcludedFromBackup</code>，避免进入 Time Machine 备份。</li>
+    </ul>
+    <h2>清理与安全删除</h2>
+    <ul>
+        <li>锁定、退出、重试恢复都会随机覆写后删除 <code>保险库/</code> 与归档解出目录（包含隐藏文件、只读文件与符号链接本身）。</li>
+        <li><strong>限制：</strong>APFS 写时复制、SSD 磨损均衡以及系统快照使覆写不能保证底层块被物理擦除；请配合 FileVault 使用。</li>
+        <li>未登记在清单中的 <code>.enc</code> 文件会在解锁时移入 <code>quarantine/</code>，既不被解密也不被删除。</li>
+    </ul>
+    <div class="footer">Hello Privacy v5.1（v3 信封密钥架构） &middot; Copyright &copy; 2026</div>
+</body>
+</html>

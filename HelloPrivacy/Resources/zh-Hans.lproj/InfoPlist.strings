@@ -1,0 +1,4 @@
+/* Info.plist 中文本地化 */
+CFBundleDisplayName = "Hello Privacy";
+CFBundleName = "Hello Privacy";
+NSHumanReadableCopyright = "Copyright © 2026 Hello Privacy. 保留所有权利。";

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="AppleTitle" content="Hello Privacy 帮助">
+    <meta name="description" content="Hello Privacy 帮助文档 — 加密文件空间">
+    <meta name="robots" content="anchors">
+    <title>Hello Privacy 帮助</title>
+    <link rel="stylesheet" href="shrd/style.css">
+</head>
+<body>
+    <a name="HelloPrivacyHelp"></a>
+    <h1>Hello Privacy 帮助</h1>
+    <p class="subtitle">本地加密文件空间 &middot; v5.1（v3 信封密钥架构）</p>
+    <div class="toc-grid">
+        <a href="pgs/getting-started.html" class="toc-item"><span class="title">快速入门</span><span class="desc">设置密码、解锁与锁定</span></a>
+        <a href="pgs/file-space.html" class="toc-item"><span class="title">文件空间</span><span class="desc">存储结构、权限与清理</span></a>
+        <a href="pgs/encryption.html" class="toc-item"><span class="title">加密原理</span><span class="desc">信封密钥、每文件子密钥与完整性</span></a>
+        <a href="pgs/modes.html" class="toc-item"><span class="title">工作模式</span><span class="desc">解锁、重加密、改密与事务恢复</span></a>
+        <a href="pgs/vault-archive.html" class="toc-item"><span class="title">文件空间归档</span><span class="desc">.hpvault v3 导出与只读打开</span></a>
+        <a href="pgs/shortcuts.html" class="toc-item"><span class="title">键盘快捷键</span><span class="desc">常用快捷键速查</span></a>
+    </div>
+    <hr>
+    <h2>概述</h2>
+    <p>Hello Privacy 是一个纯本地运行的 macOS 加密文件空间。解锁后，加密文件会临时解密到 <code>~/.HelloPrivacy/保险库/</code>（权限 0700、排除备份），你可以直接在访达中管理文件。锁定、休眠、锁屏或退出时自动重新加密并清理临时文件。文件使用 AES-256-GCM 分块加密，随机 256 位保险库主密钥（VMK）由口令经 PBKDF2-HMAC-SHA256（1,200,000 次，随机盐）解封；每个文件再派生独立子密钥并绑定完整上下文 AAD。</p>
+    <div class="card"><h3>系统要求</h3><ul>
+        <li>macOS 14.0 (Sonoma) 或更高版本</li>
+        <li>Apple Silicon 或 Intel 处理器</li>
+        <li>建议开启 FileVault，并预留与文件空间同等大小的可用磁盘空间</li>
+    </ul></div>
+    <div class="card"><h3>技术栈</h3><table>
+        <tr><td>UI 框架</td><td>SwiftUI + AppKit</td></tr>
+        <tr><td>密钥体系</td><td>随机 VMK + PBKDF2-HMAC-SHA256 (1,200,000) + HKDF 子密钥 + AES-GCM 信封</td></tr>
+        <tr><td>加密引擎</td><td>CryptoKit AES-256-GCM（流式分块 + 上下文 AAD）</td></tr>
+        <tr><td>完整性</td><td>密文清单 SHA-256 + 元数据代次高水位</td></tr>
+        <tr><td>凭据存储</td><td>Keychain 仅保存代次高水位（口令由信封 AES-GCM 验证）</td></tr>
+        <tr><td>明文清理</td><td>随机覆写后删除（受 APFS/SSD 限制）</td></tr>
+    </table></div>
+</body>
+</html>

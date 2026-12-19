@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="AppleTitle" content="Hello Privacy 帮助">
+    <meta name="description" content="Hello Privacy 帮助文档 — 加密文件空间">
+    <meta name="robots" content="anchors">
+    <title>加密原理 — Hello Privacy 帮助</title>
+    <link rel="stylesheet" href="../shrd/style.css">
+</head>
+<body>
+
+    <h1>加密原理（v3 信封密钥架构）</h1>
+    <h2>密钥层级</h2>
+    <pre>KEK      = HKDF-SHA256(PBKDF2-HMAC-SHA256(password, salt32, 1,200,000 次), info="HelloPrivacy-KeyWrap-v3")
+vault.key = {version:3, vaultID, iterations, salt32, AES-256-GCM(VMK) with AAD 绑定参数}
+VMK      = 解封 vault.key 得到的随机 256 位保险库主密钥（仅解锁期间存在于内存）
+FileKey  = HKDF-SHA256(VMK, salt=fileSalt16, info="HelloPrivacy-FileKey-v3|vaultID|fileID")
+MetaKey  = HKDF-SHA256(VMK, salt=vaultID, info="HelloPrivacy-MetadataKey-v3")</pre>
+    <ul>
+        <li>口令只用于解封随机 VMK；攻击者取得保险库副本必须为每个口令猜测完整执行 1.2M 次 PBKDF2 并解封 AES-GCM 信封。</li>
+        <li>KDF 版本、迭代次数、盐、vaultID 全部纳入信封 AAD，篡改即解封失败，无法降级。</li>
+        <li>Keychain 不保存口令派生校验值，仅保存元数据代次高水位 <code>vaultGeneration</code>。口令正确性由信封 AES-GCM 认证判定。</li>
+        <li>旧版 v1/v2 保险库可兼容读取（旧 KDF），改密时自动升级为 v3。</li>
+    </ul>
+    <h2>文件 HPF3</h2>
+    <pre>[Magic "HPF3" 4B][fileSalt 16B 随机][chunkCount UInt32 LE]
+[chunkLen UInt32 LE][SealedBox (nonce 12B + ciphertext + tag 16B)] × chunkCount
+
+AAD = "HPF3|vaultID|fileID|fileSalt(Base64)|chunkIndex|chunkCount"</pre>
+    <ul>
+        <li>默认分块阈值 10 MB、块大小 1 MB；加解密全程流式，内存占用与文件大小无关。</li>
+        <li>每文件独立随机盐 → 独立密钥；跨文件、跨保险库密文替换、块重排、截断、篡改块数或 fileID 都会认证失败。</li>
+        <li>解析使用固定 64 MB 上限、1000 万块上限，不依赖运行时可变的 UserDefaults 阈值。</li>
+    </ul>
+    <h2>元数据 HPM3 与清单</h2>
+    <pre>[Magic "HPM3" 4B][generation UInt64 LE][SealedBox(JSON 元数据)]
+AAD = "HelloPrivacy-Metadata-v3|vaultID|generation"</pre>
+    <ul>
+        <li>元数据 JSON 内含 <code>fileManifest</code>：每个密文文件的完整字节 SHA-256 摘要。</li>
+        <li>每次保存代次 +1 并写入 Keychain 高水位；旧代次或旧格式降级会被拒绝解锁（防回滚重放）。</li>
+        <li>解锁 / 导出 / 归档提取均校验清单摘要；不匹配即拒绝并清理半成品。</li>
+    </ul>
+    <div class="footer">Hello Privacy v5.1（v3 信封密钥架构） &middot; Copyright &copy; 2026</div>
+</body>
+</html>

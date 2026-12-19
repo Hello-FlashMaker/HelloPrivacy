@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="AppleTitle" content="Hello Privacy 帮助">
+    <meta name="description" content="Hello Privacy 帮助文档 — 加密文件空间">
+    <meta name="robots" content="anchors">
+    <title>工作模式与恢复 — Hello Privacy 帮助</title>
+    <link rel="stylesheet" href="../shrd/style.css">
+</head>
+<body>
+
+    <h1>工作模式与恢复</h1>
+    <p>v5 仅保留 Free+ 模式：<strong>解锁 → 明文工作目录 → 锁定全量重加密</strong>；v3 使用信封密钥与密文清单。</p>
+    <h2>解锁</h2>
+    <ol>
+        <li>PBKDF2 解封 <code>vault.key</code> 得到 VMK（错误密码由 AES-GCM 认证失败判定）。</li>
+        <li>使用 HPM3 解密元数据并校验代次高水位；未登记密文移入 <code>quarantine/</code>。</li>
+        <li>解密所有普通文件到 <code>保险库.staging/</code> 并逐文件校验清单摘要，完整成功后原子改名为 <code>保险库/</code>；按加密元数据重建符号链接。</li>
+        <li>解锁不清理残留临时目录：若上次异常退出，会提示“重新加密”或“丢弃残留并继续”。</li>
+    </ol>
+    <h2>锁定 / 退出</h2>
+    <ol>
+        <li>扫描 <code>保险库/</code>（保留符号链接目标），重建元数据。</li>
+        <li>检查磁盘剩余空间 ≥ 待加密大小 + 50 MB。</li>
+        <li>每文件随机盐 + HKDF 子密钥流式加密到 <code>vault_new/</code>（HPF3），生成新清单与 HPM3 元数据（代次 +1）。</li>
+        <li>原子交换 vault / metadata；清理旧文件；随机覆写清理明文目录与归档解出目录。</li>
+    </ol>
+    <div class="card"><h3>改密与崩溃事务</h3><ul>
+        <li>改密生成新随机 VMK 与新 vaultID，流式转码全库为新 HPF3（新文件盐/新密钥）、新清单、新 HPM3、新 <code>vault.key.new</code>，全部就绪后写 <code>rekey-prepared</code> 标记并依次交换 vault、metadata、vault.key。</li>
+        <li>启动时 <code>recoverInterruptedSwap()</code> 按标记前滚完成交换并清理旧文件；准备阶段中断则删除暂存新文件，旧数据不受影响。</li>
+        <li>旧密码与旧 vault.key 解封出的旧 VMK/vaultID 无法解密新元数据与新密文（真正吊销旧密码）。</li>
+        <li>旧版 v2 保险库修改密码时自动迁移到 v3：旧密钥解密 → HPF3 重加密 → 新清单/HPM3/信封，并移除旧 salt.dat 与 Keychain 旧校验值。</li>
+    </ul></div>
+    <h2>安全须知</h3>
+    <p>解锁状态下文件以明文存在于 <code>~/.HelloPrivacy/保险库/</code>（0700、排除备份）。设备在解锁状态下丢失仍可能被直接访问；请开启 FileVault 并配置较短的自动锁定时间。休眠、显示器休眠、会话退出与锁屏通知会立即触发锁定。</p>
+    <div class="footer">Hello Privacy v5.1（v3 信封密钥架构） &middot; Copyright &copy; 2026</div>
+</body>
+</html>
